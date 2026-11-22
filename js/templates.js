@@ -160,4 +160,12 @@ function templateSobre() {
         </section>
     `;
 }
+function templateProjetos() {
+    return`
+     `;
+}
+function templateVoluntarios(){
+     return`
+     `;
+}
 
