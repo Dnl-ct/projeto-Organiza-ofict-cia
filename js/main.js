@@ -8,16 +8,18 @@ linkHome.addEventListener("click", function (event) {
   app.innerHTML = templateHome();
 });
 
-const linkProjetos = document.querySelector("#projetos");
+document.addEventListener("click", function (event) {
+  const linkProjetos = event.target.closest("#projetos");
+  if (!linkProjetos) return;
 
-linkProjetos.addEventListener("click", function (event) {
   event.preventDefault();
   app.innerHTML = templateProjetos();
 });
 
-const linkVoluntarios = document.querySelector("#voluntarios");
+document.addEventListener("click", function (event) {
+  const linkVoluntarios = event.target.closest("#voluntarios");
+  if (!linkVoluntarios) return;
 
-linkVoluntarios.addEventListener("click", function (event) {
   event.preventDefault();
   app.innerHTML = templateVoluntarios();
 });
@@ -27,12 +29,24 @@ document.addEventListener("click", function (event) {
   if (!linkHistoria) return;
 
   event.preventDefault();
+
   app.innerHTML = templateSobre();
 });
 
-//const linkProjetos = document.querySelector("#projetos");
+document.addEventListener("click", function (event) {
+  const linkDoacao = event.target.closest("#doacao");
+ 
+  event.preventDefault();
+  console.log("Funciona!")
+});
 
-//("click", (event) => {
-// event.preventDefault(); // só para testar sem sair da página
-// console.log("Funcionando!");
-//});
+const formulario = document.querySelector(".formulario");
+
+if (formulario) {
+  formulario.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    alert("Obrigado por se inscrever! Entraremos em contato em breve. 🌱");
+    formulario.reset();
+  });
+}
